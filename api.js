@@ -4,10 +4,7 @@ const app = express();
 
 app.use(express.json());
 
-let dataBase = [
-  { id: "1", name: "Abdullah" },
-  { id: "2", name: "Usman" },
-];
+let dataBase = [];
 
 app.get("/", (req, res) => {
   res.send("Welcome onboard.");
@@ -60,9 +57,9 @@ app.put("/products/:id", (req, res) => {
 
   dataBase[productIndex] = updatedProduct;
 
-  res.json({ 
+  res.json({
     message: "This product has been updated successfully.",
-    updatedProduct
+    updatedProduct,
   });
 });
 
